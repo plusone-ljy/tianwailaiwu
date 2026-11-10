@@ -1,11 +1,9 @@
-﻿/* ============================================================
-   《天外来物》主题站 · 全站样式
-   结构：设计变量 → 基础 → 导航 → 首屏 → 通用分区 → 组件 → 响应式
-   说明：颜色、字号、间距只用变量控制，改主题只需改 :root
-   ============================================================ */
+﻿/* 《天外来物》主题站样式
+   顺序：变量 → 基础 → 导航 → 首屏 → 各个组件 → 响应式
+   颜色字号全放在下面的 :root 里，想换配色改那几行就行。 */
 
 :root {
-  /* 颜色：夜蓝底 + 暖琥珀主色 + 冷蓝辅色，呼应专辑的“科幻与孤独” */
+  /* 暗底配琥珀色，跟专辑夜里那种感觉搭一点 */
   --bg: #07080c;
   --bg-soft: #0b0d13;
   --bg-elev: #10131b;
@@ -18,7 +16,7 @@
   --accent-cold: #7fa6cc;
   --accent-dim: rgba(227, 163, 92, 0.12);
 
-  /* 字体：中文标题走宋体，正文走无衬线，是中文排版“精致感”的主要来源 */
+  /* 标题用宋体、正文用黑体，中文这样排舒服些 */
   --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, serif;
   --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
 
@@ -42,7 +40,7 @@ body {
   overflow-x: hidden;
 }
 
-/* 全站星点背景：多层径向渐变，纯 CSS，不需要图片 */
+/* 背景的星点是用径向渐变堆出来的，省得再找图 */
 body::before {
   content: "";
   position: fixed;
@@ -71,7 +69,7 @@ img { display: block; max-width: 100%; }
   padding: 0 var(--pad);
 }
 
-/* ============================ 导航 ============================ */
+/* 导航 */
 .site-header {
   position: fixed;
   top: 0;
@@ -146,7 +144,7 @@ img { display: block; max-width: 100%; }
 .nav-links a.active { color: var(--ink); }
 .nav-links a.active::after { width: 100%; }
 
-/* 移动端菜单按钮（桌面端隐藏） */
+/* 手机上的菜单按钮，桌面不显示 */
 .nav-toggle {
   display: none;
   width: 40px;
@@ -176,7 +174,7 @@ body.nav-open .nav-toggle span:nth-child(1) { transform: translateY(5px) rotate(
 body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
 body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
-/* ============================ 首屏（首页） ============================ */
+/* 首屏（首页） */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -186,7 +184,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   isolation: isolate;
 }
 
-/* flex 子项会被压缩成内容宽度，导致整段文字居中偏右 —— 强制铺满 */
+/* 这里踩过坑：flex 子项被压成文字宽度，整块文字跑到中间去了，补个 width 才回来 */
 .hero > .wrap { width: 100%; }
 
 .hero::before {
@@ -199,7 +197,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   transition: transform 0.15s linear;
 }
 
-/* 图片压暗 + 底部融入背景，保证文字永远可读 */
+/* 照片压暗，标题盖在上面才看得清 */
 .hero::after {
   content: "";
   position: absolute;
@@ -310,7 +308,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
 }
 
-/* ============================ 内页页头 ============================ */
+/* 内页页头 */
 .page-hero {
   padding: 168px 0 72px;
   border-bottom: 1px solid var(--line-soft);
@@ -334,7 +332,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   line-height: 1.95;
 }
 
-/* ============================ 通用分区 ============================ */
+/* 通用分区 */
 .section { padding: 104px 0; }
 .section.tight { padding: 72px 0; }
 .section.line { border-top: 1px solid var(--line-soft); }
@@ -379,7 +377,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   color: var(--ink-2);
 }
 
-/* ============================ 入口卡片 ============================ */
+/* 入口卡片 */
 .entry-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -454,7 +452,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
 .entry:hover .go { color: var(--accent); }
 .entry:hover .go i { width: 34px; }
 
-/* ============================ 按钮 ============================ */
+/* 按钮 */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -488,7 +486,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   transform: translateY(-2px);
 }
 
-/* ============================ 专辑区 ============================ */
+/* 专辑区 */
 .album-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
@@ -538,7 +536,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
 
 .facts dd { margin: 0; color: var(--ink-2); }
 
-/* ============================ 曲目表 ============================ */
+/* 曲目表 */
 .tracks {
   border-top: 1px solid var(--line);
   margin-top: 10px;
@@ -601,7 +599,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   border-color: var(--accent);
 }
 
-/* ============================ 时间线 ============================ */
+/* 时间线 */
 .timeline {
   position: relative;
   margin: 0;
@@ -654,7 +652,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   max-width: 34em;
 }
 
-/* ============================ 图文两栏 ============================ */
+/* 图文两栏 */
 .split {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -687,7 +685,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   text-transform: uppercase;
 }
 
-/* ============================ 长文排版（阅读页） ============================ */
+/* 长文排版（阅读页） */
 .prose {
   max-width: 40em;
   font-size: 16.5px;
@@ -744,7 +742,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   margin-top: 14px;
 }
 
-/* ============================ 相册 ============================ */
+/* 相册 */
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -787,7 +785,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.75));
 }
 
-/* ============================ 提示条 ============================ */
+/* 提示条 */
 .notice {
   display: flex;
   gap: 16px;
@@ -809,7 +807,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   flex: none;
 }
 
-/* ============================ 作品年表 ============================ */
+/* 作品年表 */
 .disco { border-top: 1px solid var(--line); }
 
 .disco-row {
@@ -848,11 +846,11 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   white-space: nowrap;
 }
 
-/* 这张专辑在年表里高亮 */
+/* 年表里把《天外来物》那一行单独标出来 */
 .disco-row.is-key .name { color: var(--accent); }
 .disco-row.is-key time { color: var(--accent); }
 
-/* ============================ 页脚 ============================ */
+/* 页脚 */
 .site-footer {
   border-top: 1px solid var(--line-soft);
   padding: 44px 0 54px;
@@ -871,7 +869,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
 
 .foot a:hover { color: var(--accent); }
 
-/* ============================ 滚动入场 ============================ */
+/* 滚动入场 */
 .reveal {
   opacity: 0;
   transform: translateY(22px);
@@ -889,14 +887,14 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   .scroll-cue i { animation: none; }
 }
 
-/* 打印时不要留白：老师万一打印这一页，动画必须失效 */
+/* 打印的时候不能让内容空着，动画一律失效 */
 @media print {
   .reveal { opacity: 1 !important; transform: none !important; }
   .site-header { position: static; }
   body::before { display: none; }
 }
 
-/* ============================ 响应式 ============================ */
+/* 响应式 */
 @media (max-width: 960px) {
   :root { --pad: 24px; }
 
@@ -920,7 +918,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-5px) rotate
   .nav { height: 66px; }
   .nav-toggle { display: block; }
 
-  /* 手机上导航收进抽屉：6 个链接横排一定放不下 */
+  /* 手机上 6 个链接横排不下，收进抽屉 */
   .nav-links {
     position: fixed;
     top: 66px;

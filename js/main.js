@@ -1,13 +1,9 @@
-/* ============================================================
-   全站交互（约 40 行，无任何依赖）
-   1. 导航滚动后加深背景与细线
-   2. 元素进入视口时淡入（IntersectionObserver）
-   3. 首页首屏轻微视差
-   ============================================================ */
+/* 全站交互，没引任何库。
+   导航变色、滚动淡入、手机菜单，还有首屏那一点视差。 */
 (function () {
   "use strict";
 
-  /* ---------- 1. 导航状态 ---------- */
+  // 往下滚之后，导航栏加一层底色
   var header = document.getElementById("siteHeader");
   function onScroll() {
     if (!header) return;
@@ -16,21 +12,21 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* ---------- 1.5 移动端菜单 ---------- */
+  // 手机上的菜单
   var toggle = document.getElementById("navToggle");
   if (toggle) {
     toggle.addEventListener("click", function () {
       var open = document.body.classList.toggle("nav-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    /* 点任意链接后收起，避免遮住新页面内容 */
+    // 点完链接就收起来
     document.querySelectorAll(".nav-links a").forEach(function (a) {
       a.addEventListener("click", function () {
         document.body.classList.remove("nav-open");
         toggle.setAttribute("aria-expanded", "false");
       });
     });
-    /* Esc 关闭 */
+    // 按 Esc 也能关掉
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
         document.body.classList.remove("nav-open");
@@ -39,7 +35,7 @@
     });
   }
 
-  /* ---------- 2. 滚动入场 ---------- */
+  // 滚到哪儿，哪儿才显示
   var items = document.querySelectorAll(".reveal");
   function showAll() {
     items.forEach(function (el) {
@@ -59,12 +55,11 @@
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
     items.forEach(function (el, i) {
-      /* 同一屏的元素依次出现，错开 70ms，避免“一起蹦出来” */
+      // 错开一点时间，别整屏一起蹦出来
       el.style.transitionDelay = Math.min(i % 4, 3) * 70 + "ms";
       io.observe(el);
     });
-    /* 兜底：万一观察器没触发（老浏览器、打印、截图工具），1.5 秒后强制显示，
-       宁可没有动画，也不能让内容永远看不见 */
+    // 兜底：观察器要是不触发（打印、禁用脚本之类），过几秒直接把内容全显示出来
     window.setTimeout(function () {
       items.forEach(function (el) {
         if (!el.classList.contains("in")) {
@@ -78,7 +73,7 @@
     showAll();
   }
 
-  /* ---------- 3. 首屏视差 ---------- */
+  // 首屏背景跟着轻微上移
   var hero = document.querySelector(".hero");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (hero && !reduce && window.matchMedia("(min-width: 900px)").matches) {
